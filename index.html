@@ -1,0 +1,1268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chadii El-Chreif</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: single-column cover-photo hero — large portrait "cover", surname centered on it
+   (writes in after the photo settles), portfolio statement + role beneath. one gold accent. */
+:root{
+  --bg:#0a0a0a; --fg:#f3f1ec; --muted:#8d8d88; --line:#2b2b28;
+  --panel:#111110; --gold:#c9a24b; --oxblood:#7a2430;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:'Inter',system-ui,sans-serif;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+}
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; overflow:hidden;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 82% 10%, rgba(201,162,75,.07), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 6% 95%, rgba(122,36,48,.06), transparent 60%);
+  pointer-events:none;
+}
+.frame{ position:absolute; inset:14px; border:1px solid var(--line); pointer-events:none; }
+
+.wrap{
+  max-width:620px; margin:0 auto; width:100%;
+  padding:2.2rem 0 3.4rem;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+
+.eyebrow{
+  font-size:.7rem; letter-spacing:.32em; text-transform:uppercase; color:var(--gold);
+  font-weight:600; margin:0 0 1.2rem;
+}
+
+/* cover photo — full-bleed, edge to edge, the first thing seen on open */
+.cover-full{ width:100vw; margin:0 calc(50% - 50vw); }
+.cover{
+  position:relative; width:100%; aspect-ratio:3/4;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  clip-path:inset(0 100% 0 0);
+  animation:reveal-wipe 1.15s .1s cubic-bezier(.65,0,.35,1) forwards;
+  background:#0a0a0a;
+}
+.cover img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center 38%; display:block;
+}
+@keyframes reveal-wipe{ to{ clip-path:inset(0 0 0 0) } }
+
+.cover .base{
+  position:absolute; left:0; right:0; bottom:0; height:38%;
+  background:linear-gradient(to top, rgba(0,0,0,.65), transparent);
+}
+
+/* the name, written in after the cover photo settles */
+.cover-name-wrap{
+  position:absolute; left:50%; top:52%; z-index:2;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  transform:translate(-50%,-46%); opacity:0;
+  animation:nameIn .9s 1.3s cubic-bezier(.22,.7,.3,1) forwards;
+  pointer-events:none;
+}
+.cover-name{
+  font-family:'Aref Ruqaa', serif; font-weight:700;
+  font-size:clamp(3.4rem, 16vw, 6.2rem); line-height:1;
+  color:var(--gold);
+  text-shadow:0 2px 20px rgba(0,0,0,.6), 0 0 42px rgba(201,162,75,.3);
+}
+.cover-name-underline{ width:62%; max-width:260px; height:.7em; margin-top:.1em; overflow:visible; }
+@keyframes nameIn{ to{ opacity:1; transform:translate(-50%,-50%) } }
+@media (prefers-reduced-motion:reduce){ .cover-name-wrap{animation:none; opacity:1; transform:translate(-50%,-50%)} }
+
+/* copy below the cover */
+.statement{
+  margin:1.9rem 0 0; color:var(--muted); font-size:1.02rem; line-height:1.55; max-width:32ch;
+}
+.statement b{ color:var(--fg); font-weight:600 }
+.statement em{ font-style:italic; color:var(--gold); font-weight:600 }
+
+.role{
+  margin:1.1rem 0 0; font-size:.92rem; color:var(--muted); letter-spacing:.01em;
+}
+.role b{ color:var(--fg); font-weight:600 }
+.role .sep{ color:var(--line); margin:0 .5em }
+
+.hand-row{ position:relative; display:inline-flex; margin-top:1.7rem; }
+.hand{
+  font-family:'Caveat',cursive; font-weight:600; font-size:1.6rem; color:var(--gold);
+  transform:rotate(-2deg); position:relative; display:inline-block;
+}
+.hand svg{ position:absolute; left:-6%; right:-6%; bottom:-.3em; width:112%; height:.5em; overflow:visible; }
+.underline-path{
+  fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round;
+  stroke-dasharray:240; stroke-dashoffset:240;
+}
+.underline-path.timed{ animation:draw 1.1s 2.3s cubic-bezier(.65,0,.35,1) forwards; }
+.reveal.in .underline-path:not(.timed){ animation:draw 1.1s .25s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes draw{ to{ stroke-dashoffset:0 } }
+
+/* small hand-drawn circle/arc accent, reused across sections */
+.circle-mark{ position:absolute; overflow:visible; pointer-events:none; }
+.circle-mark path{
+  fill:none; stroke:var(--gold); stroke-width:2; stroke-linecap:round; opacity:.8;
+  stroke-dasharray:160; stroke-dashoffset:160;
+}
+.reveal.in .circle-mark path{ animation:draw 1.3s .35s cubic-bezier(.65,0,.35,1) forwards; }
+
+.lede{ max-width:38ch; margin:1.4rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.6; }
+
+@media (prefers-reduced-motion:reduce){
+  .cover{animation:none; clip-path:inset(0 0 0 0)}
+  .underline-path{animation:none; stroke-dashoffset:0}
+}
+
+/* ============ shared section chrome ============ */
+section.block{ max-width:1120px; margin:0 auto; padding:6.5rem 0; position:relative; }
+section.block::before{
+  content:""; position:absolute; inset:-2rem -6vw; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse 45% 38% at 92% 6%, rgba(201,162,75,.045), transparent 60%),
+    radial-gradient(ellipse 42% 34% at 4% 96%, rgba(122,36,48,.045), transparent 60%);
+}
+section.block:nth-of-type(even)::before{
+  background:
+    radial-gradient(ellipse 42% 36% at 4% 10%, rgba(201,162,75,.04), transparent 60%),
+    radial-gradient(ellipse 45% 38% at 94% 92%, rgba(122,36,48,.04), transparent 60%);
+}
+
+/* soft light that follows the cursor across the site */
+.cursor-glow{
+  position:fixed; left:0; top:0; width:260px; height:260px; margin:-130px 0 0 -130px;
+  border-radius:50%; background:radial-gradient(circle, rgba(201,162,75,.16), transparent 70%);
+  pointer-events:none; z-index:4; opacity:0; transition:opacity .4s ease; will-change:transform;
+}
+.cursor-glow.active{ opacity:1; }
+@media (hover:none), (prefers-reduced-motion:reduce){ .cursor-glow{ display:none } }
+.kicker{
+  font-size:.7rem; letter-spacing:.32em; text-transform:uppercase; color:var(--gold);
+  font-weight:600; margin:0 0 .9rem; display:flex; align-items:center; gap:.7rem;
+}
+.kicker::after{ content:""; height:1px; width:48px; background:var(--line); }
+h2{
+  font-family:'Playfair Display',Georgia,serif; font-weight:600; font-style:normal;
+  font-size:clamp(1.9rem, 3.4vw, 2.6rem); line-height:1.15; margin:0 0 .3rem; text-wrap:balance;
+}
+h2 em{ font-style:italic; color:var(--gold); }
+.reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.22,.7,.3,1), transform .8s cubic-bezier(.22,.7,.3,1); }
+.reveal.in{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none} }
+
+/* ============ about ============ */
+.about-grid{
+  display:grid; grid-template-columns:1.15fr 1px .85fr; gap:3.2rem; align-items:start; margin-top:2.4rem;
+}
+.about-grid .rule{ background:var(--line); align-self:stretch; }
+@media (max-width:760px){ .about-grid{grid-template-columns:1fr} .about-grid .rule{display:none} }
+.bio p{ color:var(--muted); font-size:1rem; line-height:1.72; margin:0 0 1.1rem; max-width:52ch; }
+.bio b{ color:var(--fg); font-weight:600 }
+.cd-note{
+  margin-top:1.3rem; padding:1.1rem 1.3rem; border-left:2px solid var(--gold);
+  font-style:italic; color:var(--gold); font-size:.95rem; line-height:1.55; background:rgba(201,162,75,.045);
+}
+.cd-note b{ font-style:normal; font-weight:700 }
+.about-photos{ display:flex; justify-content:center; gap:1rem; margin-top:1.4rem; }
+.about-photos img{ width:46%; max-width:200px; aspect-ratio:3/4; object-fit:cover; border:1px solid var(--line); border-radius:8px; }
+
+.hand-row.sign-off{ align-items:center; gap:.9rem; }
+.sign-photo{ width:54px; height:54px; border-radius:50%; object-fit:cover; object-position:center 20%; border:1px solid var(--line); flex-shrink:0; }
+.contact-photo{ display:block; width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:center 22%; border:1px solid var(--line); margin:0 0 1.6rem; }
+
+.stats{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; padding-top:.3rem; }
+.stat{ border:1px solid var(--line); border-radius:10px; padding:2rem 1.3rem; text-align:center; display:flex; flex-direction:column; justify-content:center; min-height:9.5rem; }
+.stat .n{
+  font-family:'Caveat',cursive; font-weight:700; color:var(--gold);
+  font-size:3.4rem; line-height:1; display:inline-block; transform:rotate(-2deg);
+}
+.stat .l{ margin-top:.6rem; font-size:.82rem; letter-spacing:.04em; color:var(--muted); line-height:1.4; }
+
+/* ============ experience / timeline ============ */
+.tl-wrap{ position:relative; margin-top:3rem; }
+.tl-svg{ position:absolute; left:19px; top:0; width:3px; height:100%; overflow:visible; }
+@media (min-width:760px){ .tl-svg{left:27px} }
+.tl-path{ fill:none; stroke:var(--line); stroke-width:1.6; }
+.tl-path-draw{ fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; }
+
+.tl-item{ position:relative; padding-left:3.4rem; padding-bottom:3.1rem; }
+@media (min-width:760px){ .tl-item{padding-left:4.6rem} }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-dot{
+  position:absolute; left:10px; top:.35rem; width:18px; height:18px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--line); transition:border-color .5s, box-shadow .5s;
+}
+@media (min-width:760px){ .tl-dot{left:18px} }
+.tl-item.in .tl-dot{ border-color:var(--gold); box-shadow:0 0 0 4px rgba(201,162,75,.12); }
+
+.tl-card{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem;
+}
+.tl-role{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:1.3rem; color:var(--fg); }
+.tl-dur{ font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
+.tl-org{ display:block; font-size:.86rem; color:var(--muted); margin-top:.2rem; font-style:italic; }
+.tl-desc{ margin:.8rem 0 0; color:var(--muted); font-size:.92rem; line-height:1.65; max-width:58ch; }
+
+/* ============ projects: the card deck ============ */
+.deck-intro{ max-width:48ch; color:var(--muted); font-size:1rem; line-height:1.6; margin:.3rem 0 0; }
+.deck-stage{
+  position:relative; height:480px; margin-top:3.6rem; margin-bottom:1rem;
+  display:flex; align-items:center; justify-content:center;
+}
+@media (max-width:640px){ .deck-stage{height:380px} }
+
+.card{
+  position:absolute; width:128px; height:180px; left:50%; top:50%;
+  margin-left:-64px; margin-top:-90px;
+  cursor:pointer; z-index:5 !important;
+  transition:transform .6s cubic-bezier(.22,.7,.3,1), filter .5s, opacity .5s;
+}
+.card:hover{ z-index:20 !important; }
+.card .inner{
+  position:relative; width:100%; height:100%; transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.65,0,.35,1);
+}
+.card.flipped .inner{ transform:rotateY(180deg); }
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:9px;
+  border:1px solid var(--line); overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);
+}
+.face-back{
+  background:
+    repeating-linear-gradient(45deg, rgba(201,162,75,.05) 0 2px, transparent 2px 16px),
+    linear-gradient(160deg, #141310, #0c0c0a);
+  display:flex; align-items:center; justify-content:center;
+}
+.face-back::before{
+  content:""; position:absolute; inset:8px; border:1px solid rgba(201,162,75,.4); border-radius:5px;
+}
+.face-back .mono{ font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:1.3rem; color:var(--gold); opacity:.85; }
+.face-front{
+  transform:rotateY(180deg); background:var(--panel);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:.9rem;
+}
+.face-front .num{ font-family:'Playfair Display',Georgia,serif; font-style:italic; color:var(--gold); font-size:.62rem; margin-bottom:.35rem; }
+.face-front .nm{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:.92rem; line-height:1.12; }
+.face-front .rl{ margin-top:.35rem; font-size:.56rem; letter-spacing:.03em; color:var(--muted); line-height:1.25; }
+.face-front .open{
+  margin-top:.7rem; font-size:.5rem; letter-spacing:.09em; text-transform:uppercase; color:var(--gold);
+  font-weight:700; border:1px solid var(--gold); border-radius:30px; padding:.28rem .6rem;
+  background:none;
+}
+
+.deck-stage.open .card:not(.flipped){ opacity:.16; filter:blur(1.5px); }
+.deck-stage.open .card.flipped{
+  transform:translate(0,-6px) scale(1.5) rotate(0deg) !important; z-index:90 !important;
+}
+.deck-hint{
+  text-align:center; font-size:.68rem; letter-spacing:.1em; color:var(--muted); text-transform:uppercase;
+  margin-top:2.6rem;
+}
+
+/* ============ strategy: case studies (for creative/brand-strategist roles) ============ */
+.cs-intro-note{
+  margin-top:1.3rem; padding:1.1rem 1.3rem; border-left:2px solid var(--gold);
+  font-style:italic; color:var(--gold); font-size:.95rem; line-height:1.55; background:rgba(201,162,75,.045);
+  max-width:62ch;
+}
+.cs-intro-note b{ font-style:normal; font-weight:700 }
+.cs-item{ padding-top:3.4rem; border-top:1px solid var(--line); margin-top:3.4rem; }
+.cs-item:first-of-type{ border-top:none; margin-top:2.8rem; padding-top:0; }
+.cs-item-head{ display:flex; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; margin-bottom:1.7rem; }
+.cs-num{ font-family:'Playfair Display',Georgia,serif; font-style:italic; color:var(--gold); font-size:1rem; }
+.cs-title{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:1.55rem; margin:0; color:var(--fg); }
+.cs-role{ font-size:.85rem; font-weight:400; font-style:italic; color:var(--muted); }
+
+/* ============ strategy: pick-a-campaign selector ============ */
+.cs-picker{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.1rem;
+  margin-top:2.6rem;
+}
+@media (max-width:620px){ .cs-picker{ grid-template-columns:1fr } }
+.cs-pick{
+  all:unset; cursor:pointer; box-sizing:border-box; position:relative;
+  display:flex; flex-direction:column; gap:.55rem; padding:1.6rem 1.5rem 1.9rem;
+  background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  transition:border-color .45s, background .45s, transform .45s cubic-bezier(.22,.7,.3,1);
+}
+.cs-pick:hover{ border-color:rgba(201,162,75,.5); transform:translateY(-3px); }
+.cs-pick.active{ border-color:var(--gold); background:rgba(201,162,75,.06); }
+.cs-pick-num{ font-family:'Playfair Display',Georgia,serif; font-style:italic; color:var(--gold); font-size:.9rem; }
+.cs-pick-name{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:1.3rem; color:var(--fg); }
+.cs-pick-role{ font-size:.8rem; font-style:italic; color:var(--muted); line-height:1.4; }
+.cs-pick-stat{
+  margin-top:.3rem; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gold);
+  font-weight:600;
+}
+.cs-pick-plus{
+  position:absolute; top:1.5rem; right:1.4rem; width:26px; height:26px; border-radius:50%;
+  border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display',Georgia,serif; font-size:1.05rem; color:var(--gold);
+  transition:transform .45s, border-color .45s;
+}
+.cs-pick.active .cs-pick-plus{ transform:rotate(135deg); border-color:var(--gold); }
+.cs-picker-hint{
+  text-align:center; font-size:.68rem; letter-spacing:.1em; color:var(--muted); text-transform:uppercase;
+  margin-top:1.6rem;
+}
+
+.cs-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .65s cubic-bezier(.22,.7,.3,1); }
+.cs-panel.open{ grid-template-rows:1fr; }
+.cs-panel-inner{ overflow:hidden; min-height:0; }
+.cs-panel-body{ padding-top:3rem; }
+.cs-panel:first-of-type .cs-panel-body{ }
+.cs-panel + .cs-panel .cs-panel-body{ border-top:1px solid var(--line); }
+
+/* ============ file modal ============ */
+.file-modal{
+  position:fixed; inset:0; z-index:200; background:rgba(5,5,4,.92);
+  backdrop-filter:blur(6px);
+  opacity:0; pointer-events:none; transition:opacity .35s;
+  overflow-y:auto;
+}
+.file-modal.open{ opacity:1; pointer-events:auto; }
+.file-inner{
+  max-width:900px; margin:0 auto; padding:5rem 1.1rem 6rem;
+  padding-left:max(1.1rem, env(safe-area-inset-left,0px));
+  padding-right:max(1.1rem, env(safe-area-inset-right,0px));
+}
+.file-close{
+  position:fixed; top:calc(1.3rem + env(safe-area-inset-top,0px)); right:calc(1.3rem + env(safe-area-inset-right,0px));
+  z-index:210; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel);
+  color:var(--fg); font-size:1.1rem; cursor:pointer; line-height:1;
+}
+.file-kicker{ font-size:.7rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); font-weight:600; margin:0 0 .6rem; }
+.file-title{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:clamp(2rem,5vw,2.9rem); margin:0 0 .3rem; }
+.file-role{ color:var(--muted); font-size:.95rem; margin:0 0 2.6rem; font-style:italic; }
+
+.fsec{ margin-bottom:3rem; }
+.fsec .flabel{ font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; margin:0 0 .9rem; }
+.fsec p{ color:var(--muted); font-size:.98rem; line-height:1.7; max-width:62ch; margin:0 0 1rem; }
+.fsec p b{ color:var(--fg); font-weight:600 }
+.fsec p em{ color:var(--gold); font-style:italic; font-weight:600 }
+.fquote{
+  margin:1.3rem 0; padding:1.1rem 1.4rem; border-left:2px solid var(--gold);
+  font-family:'Caveat',cursive; font-size:1.5rem; color:var(--gold); line-height:1.3;
+}
+.fstats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; margin:1.4rem 0 0; }
+.fstats .s{ border:1px solid var(--line); border-radius:10px; padding:.9rem .8rem; text-align:center; }
+.fstats .s .n{ font-family:'Caveat',cursive; font-weight:700; color:var(--gold); font-size:1.9rem; display:inline-block; transform:rotate(-2deg); }
+.fstats .s .l{ font-size:.66rem; color:var(--muted); margin-top:.3rem; }
+
+.fsteps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.1rem; margin-top:1rem; }
+.fstep{ border:1px solid var(--line); border-radius:8px; padding:1.1rem 1.2rem; }
+.fstep .fn{ font-family:'Caveat',cursive; color:var(--gold); font-size:1.5rem; font-weight:700; }
+.fstep h4{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:1.02rem; margin:.3rem 0 .4rem; }
+.fstep p{ font-size:.86rem; margin:0; }
+
+.flinks{ border:1px solid var(--line); border-radius:8px; padding:1.1rem 1.3rem; margin-top:1rem; }
+.flinks a{ color:var(--gold); text-decoration:none; font-style:italic; font-size:.88rem; }
+.flinks a:hover{ text-decoration:underline; }
+.flink-row{ display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:.5rem 0; border-bottom:1px solid var(--line); }
+.flink-row:last-child{ border-bottom:none; }
+.flink-row span{ color:var(--fg); font-size:.9rem; }
+
+.fgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1.6rem; margin-top:1rem; }
+.fitem img, .fitem video{ width:100%; aspect-ratio:4/5; object-fit:cover; border:1px solid var(--line); border-radius:6px; display:block; }
+.fitem.tall img, .fitem.tall video{ aspect-ratio:9/16; }
+.fitem.wide img, .fitem.wide video{ aspect-ratio:16/9; }
+.fcap{ font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; color:var(--muted); font-size:.86rem; margin-top:.5rem; line-height:1.4; }
+.fcap::before{ content:'"'; color:var(--gold); font-family:'Playfair Display',serif; }
+
+
+.fpersonas{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:1rem; }
+.fpersona{ border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; text-align:center; }
+.fpersona .pn{ font-family:'Playfair Display',Georgia,serif; font-weight:600; font-size:1.1rem; }
+.fpersona .pt{ font-size:.78rem; font-style:italic; color:var(--gold); margin-top:.25rem; }
+
+/* ============ services: the segmented dial ============ */
+.orbit-wrap{
+  position:relative; max-width:960px; margin:3rem auto 0;
+  display:flex; align-items:center; gap:2.6rem; flex-wrap:wrap;
+}
+.orbit-circle{ position:relative; width:280px; height:280px; flex:none; margin:0 auto; }
+.orbit-ring{ width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+.orbit-ring .ring-bg{ fill:none; stroke:var(--line); stroke-width:1.2; }
+.ring-seg{ fill:none; stroke:var(--line); stroke-width:3; stroke-linecap:round; transition:stroke .6s, filter .6s; }
+.ring-seg.lit{ stroke:var(--gold); filter:drop-shadow(0 0 7px rgba(201,162,75,.85)); }
+.orbit-headline{
+  position:absolute; inset:14%; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:'Playfair Display',Georgia,serif; font-weight:600; font-style:italic;
+  color:var(--gold); font-size:1.32rem; line-height:1.2;
+  opacity:0; transform:translateY(6px); transition:opacity .5s ease, transform .5s ease;
+}
+.orbit-headline.show{ opacity:1; transform:translateY(0); }
+.orbit-sub{
+  flex:1 1 260px; min-width:220px; color:var(--muted); font-size:.98rem; line-height:1.65;
+  opacity:0; transition:opacity .5s ease .08s;
+}
+.orbit-sub.show{ opacity:1; }
+.orbit-finale{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:'Caveat',cursive; font-weight:700; font-size:2.4rem; color:var(--gold);
+  text-shadow:0 0 18px rgba(201,162,75,.65), 0 0 38px rgba(201,162,75,.35);
+  opacity:0; transition:opacity .6s ease; pointer-events:none;
+}
+.orbit-finale.show{ opacity:1; }
+@media (max-width:700px){ .orbit-wrap{ justify-content:center; text-align:center } .orbit-sub{ text-align:center } }
+.services-footer{ text-align:center; margin-top:2.8rem; color:var(--muted); font-size:.82rem; letter-spacing:.03em; }
+.services-footer b{ color:var(--gold); font-weight:600; }
+.services-note{ text-align:center; margin-top:.8rem; color:var(--muted); font-size:.78rem; font-style:italic; }
+
+/* ============ tools row ============ */
+.tools-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  gap:1.6rem 1rem; margin-top:3rem;
+}
+.tool-card{ text-align:center; }
+.tool-badge{
+  width:56px; height:56px; margin:0 auto .85rem; border:1px solid var(--line);
+  border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:var(--panel); transition:border-color .4s, transform .4s;
+  font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:600;
+  font-size:1.1rem; color:var(--gold); letter-spacing:.01em;
+}
+.tool-card:hover .tool-badge{ border-color:var(--gold); transform:translateY(-3px); }
+.tool-name{ font-size:.86rem; font-weight:600; color:var(--fg); letter-spacing:.01em; }
+.tool-desc{ margin-top:.3rem; font-size:.72rem; line-height:1.4; color:var(--muted); max-width:16ch; margin-left:auto; margin-right:auto; }
+
+/* ============ contact icons ============ */
+.contact-icons{ display:flex; gap:1rem; justify-content:center; margin-top:1.7rem; }
+.cicon{
+  width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; color:var(--gold);
+  transition:border-color .3s, transform .3s, background .3s;
+}
+.cicon:hover{ border-color:var(--gold); transform:translateY(-3px); background:rgba(201,162,75,.06); }
+.cicon svg{ width:19px; height:19px; fill:currentColor; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Inter:wght@400;500;600&family=Caveat:wght@600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<section class="hero">
+  <div class="frame"></div>
+
+  <div class="cover-full">
+    <div class="cover">
+      <img src="assets/img/cover-chadii.jpg" alt="Chadii El-Chreif">
+      <div class="base"></div>
+      <div class="cover-name-wrap">
+        <span class="cover-name">الشريف</span>
+        <svg class="cover-name-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+          <path class="underline-path timed" style="animation-delay:1.65s" d="M4,12 C80,20 220,4 296,13" pathLength="240"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+
+    <p class="statement">This is <b>Chadii El-Chreif</b>'s <em>portfolio</em>.</p>
+    <p class="role"><b>Marketing &amp; Brand Strategist</b><span class="sep">&middot;</span><b>Content Creator</b></p>
+
+    <div class="hand-row">
+      <span class="hand">strategy you can actually see
+        <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+          <path class="underline-path timed" d="M4,10 C70,17 150,2 296,11" pathLength="240"/>
+        </svg>
+      </span>
+    </div>
+
+    <p class="lede">Three years turning audience and market insight into brand narratives, campaigns, and content for B2B tech and lifestyle brands across Egypt.</p>
+  </div>
+
+</section>
+
+<section class="block reveal" id="about">
+  <p class="kicker">About</p>
+  <h2>A strategist who writes, and a writer who thinks in <em>strategy</em>.</h2>
+
+  <div class="about-grid">
+    <div class="bio">
+      <p>I'm a <b>Marketing &amp; Brand Strategist</b> and <b>Content Creator</b> with 3 years of experience across B2B and B2C businesses in Egypt, currently full-time at Parkonic Egypt. I analyze the market, build the positioning, and manage execution — from the idea all the way to delivery.</p>
+      <p>My work starts with audience and market research and ends in finished campaigns: positioning, copywriting, scripts, storyboards, and the direction that gets a shoot to look the way it needs to look.</p>
+      <div class="cd-note">Where this is heading: toward <b>Creative Direction</b>, owning the idea, not just the execution of it. A few moments across these projects already show that instinct at work; they're marked as they come up.</div>
+      <div class="about-photos">
+        <img src="assets/img/chadii-portrait-2.jpg" alt="Chadii El-Chreif" loading="lazy">
+        <img src="assets/img/chadii-portrait-3.jpg" alt="Chadii El-Chreif" loading="lazy">
+      </div>
+      <div class="hand-row" style="margin-top:1.4rem">
+        <span class="hand">still growing with every project
+          <svg viewBox="0 0 280 20" preserveAspectRatio="none" aria-hidden="true">
+            <path class="underline-path" d="M4,9 C65,16 145,3 276,10" pathLength="240"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="stats">
+      <div class="stat"><div class="n">3 yrs</div><div class="l">Experience across B2B &amp; B2C brands</div></div>
+      <div class="stat"><div class="n">9&times;</div><div class="l">Organic follower growth in 1 month, EROE</div></div>
+      <div class="stat"><div class="n">500K+</div><div class="l">Organic views generated, EROE</div></div>
+      <div class="stat"><div class="n">3M+</div><div class="l">Views across a 3-video campaign, GRO Developments</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <p class="kicker reveal">Experience</p>
+  <h2 class="reveal">Where I've worked.</h2>
+
+  <div class="tl-wrap" id="tlWrap">
+    <svg class="tl-svg" id="tlSvg" preserveAspectRatio="none">
+      <path class="tl-path" id="tlPathBg" />
+      <path class="tl-path-draw" id="tlPathDraw" />
+    </svg>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Social Media Specialist</span>
+        <span class="tl-dur">7 months &middot; Present</span>
+      </div>
+      <span class="tl-org">Parkonic Egypt &middot; B2B smart parking solutions</span>
+      <p class="tl-desc">Content strategy &amp; calendars across statics, carousels and reels; a B2B sales campaign built end-to-end; a structured LinkedIn content system; competitor research and mini-strategies; explainer video scripts.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Account Manager <span style="font-weight:400;font-style:italic;color:var(--muted)">(Freelance)</span></span>
+        <span class="tl-dur">2 months &middot; Present</span>
+      </div>
+      <span class="tl-org">Side Hassel &middot; Integrated Marketing &amp; Creative Agency</span>
+      <p class="tl-desc">Main point of contact for the agency's clients, turning needs into clear briefs, coordinating timelines, feedback and approvals from request to delivery.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Freelance Creative &amp; Brand Consultant</span>
+      </div>
+      <span class="tl-org">Fashion, sportswear &amp; lifestyle brands</span>
+      <p class="tl-desc">EROE, Melouk, Persona, Saleel: brand positioning, identity, tone of voice and social strategy, start to finish.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Content Creator</span>
+      </div>
+      <span class="tl-org">MAD Solutions &middot; Marketing &amp; Creative Solutions</span>
+      <p class="tl-desc">Content behind the GRO Developments campaign, the three-video real-estate push that went on to generate 3M+ views across social media.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <p class="kicker reveal">Projects</p>
+  <h2 class="reveal">Pick a card.</h2>
+  <p class="deck-intro reveal">Eight projects, each its own card. Tap one to see the role, then open the file for the idea behind it, the work, and the files underneath.</p>
+  <div class="hand-row reveal" style="margin-top:1.1rem">
+    <span class="hand">eight stories, pick one
+      <svg viewBox="0 0 220 20" preserveAspectRatio="none" aria-hidden="true">
+        <path class="underline-path" d="M4,10 C55,17 120,2 216,11" pathLength="240"/>
+      </svg>
+    </span>
+  </div>
+
+  <div class="deck-stage" id="deckStage"></div>
+  <p class="deck-hint reveal">Tap a card to turn it over</p>
+</section>
+
+<section class="block" id="strategy">
+  <p class="kicker reveal">Strategic Thinking</p>
+  <h2 class="reveal">The same campaigns, <em>briefed</em> the way an agency would read them.</h2>
+  <p class="deck-intro reveal">Three of the projects above, broken down the way a Creative or Brand Strategist presents a campaign: the challenge it had to solve, the insight that found the opening, the idea that came out of it, and what it moved.</p>
+  <div class="cs-intro-note reveal">This is the layer I want to keep working at: finding the insight and the idea behind a campaign, not just producing the content that carries it.</div>
+
+  <div class="cs-picker reveal">
+    <button class="cs-pick" data-case="eroe" aria-expanded="false">
+      <span class="cs-pick-num">01</span>
+      <span class="cs-pick-name">EROE</span>
+      <span class="cs-pick-role">Sportswear, from product to point of view</span>
+      <span class="cs-pick-stat">9&times; follower growth</span>
+      <span class="cs-pick-plus" aria-hidden="true">+</span>
+    </button>
+    <button class="cs-pick" data-case="gro" aria-expanded="false">
+      <span class="cs-pick-num">02</span>
+      <span class="cs-pick-name">GRO Developments</span>
+      <span class="cs-pick-role">Real estate, from promise to proof</span>
+      <span class="cs-pick-stat">3M+ campaign views</span>
+      <span class="cs-pick-plus" aria-hidden="true">+</span>
+    </button>
+    <button class="cs-pick" data-case="parkonic" aria-expanded="false">
+      <span class="cs-pick-num">03</span>
+      <span class="cs-pick-name">Parkonic</span>
+      <span class="cs-pick-role">B2B smart parking, from systems to vision</span>
+      <span class="cs-pick-stat">Visionary, not just functional</span>
+      <span class="cs-pick-plus" aria-hidden="true">+</span>
+    </button>
+    <button class="cs-pick" data-case="concept" aria-expanded="false">
+      <span class="cs-pick-num">04</span>
+      <span class="cs-pick-name" dir="rtl" lang="ar">كل ده من الموبايل؟</span>
+      <span class="cs-pick-role">A full campaign pitch, idea to six-week rollout</span>
+      <span class="cs-pick-stat">Concept, not executed</span>
+      <span class="cs-pick-plus" aria-hidden="true">+</span>
+    </button>
+  </div>
+  <p class="cs-picker-hint">Tap a campaign to open the full brief</p>
+
+  <div class="cs-panel" data-panel="eroe"><div class="cs-panel-inner"><div class="cs-panel-body">
+
+    <div class="fsec">
+      <p class="flabel">The Challenge</p>
+      <p>EROE made good gear, but its page looked like every other local activewear account: product shots, no distinct point of view, nothing a follower could call recognizably &ldquo;theirs.&rdquo;</p>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">The Insight</p>
+      <p>A digital audit, SWOT and competitor benchmark made the real gap visible: it wasn&rsquo;t product quality, it was that EROE had no character for an audience to attach to &mdash; and the audience it needed responds to discipline, not hype.</p>
+    </div>
+
+    <div class="fquote">&ldquo;The Authentic Athlete&rdquo;</div>
+    <p style="color:var(--muted);font-size:.9rem;margin:-0.6rem 0 0;max-width:62ch">A tone of voice built around quiet discipline rather than hype &mdash; consistent enough that a follower could recognize a post before reading the caption.</p>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">The Strategy &amp; Execution</p>
+      <div class="fsteps">
+        <div class="fstep"><h4>Audit &amp; Funnel</h4><p>Digital audit, SWOT and competitor benchmarking, mapped into a funnel moving athletes from Awareness to loyal Community.</p></div>
+        <div class="fstep"><h4>Positioning &amp; Voice</h4><p>Built the &ldquo;Authentic Athlete&rdquo; persona and tone of voice from the ground up.</p></div>
+        <div class="fstep"><h4>Content Engine</h4><p>Scaled a 34-post executive calendar (20 cinematic videos) across statics, carousels and reels, each tied to a SMART goal.</p></div>
+        <div class="fstep"><h4>Organic Amplification</h4><p>Directed a zero-budget UGC/influencer collaboration, product-for-exposure instead of paid media.</p></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">The Result, 30 Days, 100% Organic</p>
+      <div class="fstats">
+        <div class="s"><div class="n">9&times;</div><div class="l">Follower growth in one month</div></div>
+        <div class="s"><div class="n">500K+</div><div class="l">Organic views generated</div></div>
+        <div class="s"><div class="n">5&ndash;8%</div><div class="l">Estimated sales growth</div></div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <div class="cs-panel" data-panel="gro"><div class="cs-panel-inner"><div class="cs-panel-body">
+
+    <div class="fsec">
+      <p class="flabel">The Challenge</p>
+      <p>Real estate&rsquo;s biggest trust problem: developers who sell renderings and miss handover dates. GRO needed to be believed, not just noticed, by premium investors who had heard every promise before.</p>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">The Insight</p>
+      <p>The strongest thing GRO had to say wasn&rsquo;t a promise, it was something already standing. A premium investor doesn&rsquo;t need to be sold a vision, they need to see delivery.</p>
+    </div>
+
+    <div class="fquote">&ldquo;Already built.&rdquo;</div>
+    <p style="color:var(--muted);font-size:.9rem;margin:-0.6rem 0 0;max-width:62ch">Center the entire campaign on what&rsquo;s finished and delivered, not what&rsquo;s coming: finished towers, immediate delivery, numbers instead of adjectives.</p>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">The Strategy &amp; Execution</p>
+      <div class="fsteps">
+        <div class="fstep"><h4>Creative Strategy</h4><p>Formulated the core 3-video concept and narrative arc for a premium real-estate investor audience.</p></div>
+        <div class="fstep"><h4>Scriptwriting</h4><p>Authored the series with emotional hooks and a clear value proposition in each film.</p></div>
+        <div class="fstep"><h4>Storyboarding</h4><p>Built detailed storyboards keeping every frame aligned to brand identity and the &ldquo;already built&rdquo; message.</p></div>
+        <div class="fstep"><h4>Rollout</h4><p>Oversaw the concept-to-production handoff across the full series.</p></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">The Result</p>
+      <div class="fstats">
+        <div class="s"><div class="n">3M+</div><div class="l">Views across the 3-video series</div></div>
+        <div class="s"><div class="n">1.9M</div><div class="l">Views on the first film alone</div></div>
+        <div class="s"><div class="n">664K+</div><div class="l">Views on the second film</div></div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <div class="cs-panel" data-panel="parkonic"><div class="cs-panel-inner"><div class="cs-panel-body">
+
+    <div class="fsec">
+      <p class="flabel">The Challenge</p>
+      <p>Parkonic had real AI-driven recognition technology, but was being talked about like any other parking-systems vendor: functional, not visionary, in a category where buyers were comparing specs, not stories.</p>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">The Insight</p>
+      <p>The feature that made Parkonic different already existed in the product, nobody had turned it into a brand idea. A company that already knows where parking is headed isn&rsquo;t selling a system, it&rsquo;s selling foresight.</p>
+    </div>
+
+    <div class="fquote">&ldquo;Visionary, not just functional.&rdquo;</div>
+    <p style="color:var(--muted);font-size:.9rem;margin:-0.6rem 0 0;max-width:62ch">Reframe the brand from &ldquo;we sell systems&rdquo; to &ldquo;we sell solutions&rdquo;: control, status and transparency for the operator, more revenue and less downtime for the business.</p>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">The Strategy &amp; Execution</p>
+      <div class="fsteps">
+        <div class="fstep"><h4>Audit</h4><p>Business-level competitor and SWOT analysis: positioning, offerings, how competitors actually talk.</p></div>
+        <div class="fstep"><h4>Content Strategy</h4><p>A B2B content plan and monthly calendar simplifying AI technology into digital narratives.</p></div>
+        <div class="fstep"><h4>Thought Leadership</h4><p>A dedicated LinkedIn system, articles, carousels and statics, built to earn industry authority.</p></div>
+        <div class="fstep"><h4>Pre-Production</h4><p>Storyboarded a full video series and the copy for a direct-sales B2B campaign.</p></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <p class="flabel">Where It Stands</p>
+      <p>Still running as Parkonic&rsquo;s standing content engine: the system that took the brand from a vendor feed to a recognizable point of view on LinkedIn and across social, one piece of thought leadership at a time.</p>
+    </div>
+  </div></div></div>
+
+  <div class="cs-panel" data-panel="concept"><div class="cs-panel-inner"><div class="cs-panel-body">
+
+    <p style="color:var(--gold);font-style:italic;font-size:.9rem;margin:0 0 2rem">Experimental / pitch work, not an executed campaign &mdash; kept here to show how I build a campaign idea from a spark into a full plan, start to finish.</p>
+
+    <div class="fsec">
+      <p class="flabel">Slide 01 &middot; The Big Idea</p>
+      <div class="fquote" dir="rtl" lang="ar">&ldquo;كل ده من الموبايل اللي إنت ماسكه في إيدك طول اليوم؟!&rdquo;</div>
+      <p style="color:var(--muted);font-size:.9rem;line-height:1.65;max-width:62ch;margin:.6rem 0 0">A phrase usually used to criticize, flipped into fuel for a movement: the phone isn&rsquo;t the problem, it&rsquo;s the starting point. The campaign repositions the mobile device as a tool for expression, connection, learning and income, especially for young people used to hearing that line as an insult.</p>
+    </div>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">Slide 02 &middot; The Core Video, Three Acts</p>
+      <div class="fsteps">
+        <div class="fstep"><h4>Act 1 &mdash; Pressure</h4><p>Fast, real scenes of students feeling lost and overwhelmed. The line lands in a parent&rsquo;s accusing tone, over anxious ambient noise.</p></div>
+        <div class="fstep"><h4>Act 2 &mdash; The Switch</h4><p>Tone flips, music lifts. Real creators editing, building and growing, all from a phone.</p></div>
+        <div class="fstep"><h4>Act 3 &mdash; Power</h4><p>Same line returns, this time proud, from a parent, a friend, or a stranger.</p></div>
+      </div>
+    </div>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">Slide 03 &middot; Message, Platforms &amp; Content</p>
+      <div class="fquote" dir="rtl" lang="ar">&ldquo;الموبايل مش المشكلة، هو البداية.&rdquo;</div>
+      <div class="fsteps" style="margin-top:1.4rem">
+        <div class="fstep"><h4>Platforms</h4><p>TikTok; Instagram (posts, reels, stories); YouTube (ads, videos, shorts); Facebook.</p></div>
+        <div class="fstep"><h4>Content types</h4><p>Short skits (struggle &rarr; power), memes built on the phrase, creator testimonials, mobile-first editing behind-the-scenes.</p></div>
+        <div class="fstep"><h4>Hashtag</h4><p dir="rtl" lang="ar">#كل_ده_من_الموبايل</p></div>
+      </div>
+    </div>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">Slide 04 &middot; The Activation</p>
+      <div class="fsteps">
+        <div class="fstep"><h4>Pop-up booth</h4><p>A dark booth, one chair, a screen. You hear the line, watch the transformation, then record your own answer to &ldquo;<span dir="rtl" lang="ar">عملت إيه من الموبايل؟</span>&rdquo;</p></div>
+        <div class="fstep"><h4>Online challenge</h4><p>Students share real things they built on just a phone, a logo, an edited video, a small business. Best stories win gifts, exposure, or course vouchers.</p></div>
+      </div>
+    </div>
+
+    <div class="fsec" style="margin-top:2.2rem">
+      <p class="flabel">Slide 05 &middot; Rollout &amp; Scalability</p>
+      <div class="fstats">
+        <div class="s"><div class="n">Wk 1&ndash;2</div><div class="l">Film the campaign ad &amp; promo content</div></div>
+        <div class="s"><div class="n">Wk 3</div><div class="l">Teaser launch &amp; hashtag rollout</div></div>
+        <div class="s"><div class="n">Wk 4&ndash;5</div><div class="l">Full push: content, creators, booths, stories</div></div>
+        <div class="s"><div class="n">Wk 6</div><div class="l">Challenge launch &amp; winner stories</div></div>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:1.2rem;max-width:62ch">Built to scale to any brand speaking to creators, students, underdogs or first-time entrepreneurs, across education, telecom, youth banking/wallets and content-creation tools.</p>
+    </div>
+  </div></div></div>
+</section>
+
+
+<section class="block" id="services">
+  <p class="kicker reveal">Capabilities</p>
+  <h2 class="reveal">What I bring to a brand.</h2>
+
+  <div class="orbit-wrap reveal">
+    <div class="orbit-circle">
+      <svg class="orbit-ring" id="orbitRing" viewBox="0 0 220 220" aria-hidden="true">
+        <circle class="ring-bg" cx="110" cy="110" r="98"></circle>
+      </svg>
+      <div class="orbit-headline" id="orbitHeadline"></div>
+      <div class="orbit-finale" id="orbitFinale">Full Vision.</div>
+    </div>
+    <div class="orbit-sub" id="orbitSub"></div>
+  </div>
+
+  <p class="services-footer reveal">Available for: <b>Full-Time</b> &middot; <b>Part-Time</b> &middot; <b>Freelance</b> &middot; <b>Project-Based</b></p>
+  <p class="services-note reveal">Also building out a Script Writer line, details on that below once the material's in.</p>
+</section>
+
+<section class="block" id="tools">
+  <p class="kicker reveal">Toolkit</p>
+  <h2 class="reveal">What I work <em>with</em>.</h2>
+  <p class="lede reveal">The platforms behind the strategy, the content and the reporting &mdash; day to day.</p>
+
+  <div class="tools-grid reveal">
+    <div class="tool-card"><div class="tool-badge">Ca</div><div class="tool-name">Canva</div><div class="tool-desc">Social creative, resizes &amp; brand templates</div></div>
+    <div class="tool-card"><div class="tool-badge">Ae</div><div class="tool-name">Adobe Express</div><div class="tool-desc">Photo edits, brand assets &amp; quick video cuts</div></div>
+    <div class="tool-card"><div class="tool-badge">Fi</div><div class="tool-name">Figma</div><div class="tool-desc">Mockups &amp; visual concepts</div></div>
+    <div class="tool-card"><div class="tool-badge">Ga</div><div class="tool-name">Gamma</div><div class="tool-desc">Decks &amp; strategy docs</div></div>
+    <div class="tool-card"><div class="tool-badge">No</div><div class="tool-name">Notion</div><div class="tool-desc">Calendars, briefs &amp; trackers</div></div>
+    <div class="tool-card"><div class="tool-badge">Me</div><div class="tool-name">Metricool</div><div class="tool-desc">Scheduling &amp; social analytics</div></div>
+    <div class="tool-card"><div class="tool-badge">Vi</div><div class="tool-name">vidIQ</div><div class="tool-desc">Video &amp; YouTube optimization</div></div>
+    <div class="tool-card"><div class="tool-badge">Su</div><div class="tool-name">Supermetrics</div><div class="tool-desc">Live reporting across Google &amp; Meta Ads</div></div>
+    <div class="tool-card"><div class="tool-badge">GW</div><div class="tool-name">Google Workspace</div><div class="tool-desc">Docs, Sheets, Slides &amp; Drive</div></div>
+    <div class="tool-card"><div class="tool-badge">Hu</div><div class="tool-name">HubSpot</div><div class="tool-desc">CRM &amp; campaign tracking</div></div>
+    <div class="tool-card"><div class="tool-badge">Tr</div><div class="tool-name">Trello</div><div class="tool-desc">Boards &amp; client workflows</div></div>
+  </div>
+</section>
+
+<section class="block" id="contact" style="padding-bottom:7rem">
+  <img class="contact-photo reveal" src="assets/img/chadii-portrait-1.jpg" alt="Chadii El-Chreif" loading="lazy">
+  <p class="kicker reveal">Let's talk</p>
+  <h2 class="reveal">Chadii El-Chreif</h2>
+  <p class="lede reveal" style="margin-top:1rem">Cairo, Egypt</p>
+  <p class="lede reveal" style="margin-top:.6rem"><b>Open for freelance brand &amp; content projects — let's talk</b></p>
+
+  <div class="contact-icons reveal">
+    <a class="cicon" href="https://wa.me/201157202632" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.78-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.48-.5-.67-.51-.17 0-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.72.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.49 2 2 6.48 2 12c0 1.76.46 3.49 1.35 5L2 22l5.13-1.34A9.96 9.96 0 0 0 12 22c5.51 0 10-4.48 10-10S17.51 2 12 2zm0 18.17h-.01a8.17 8.17 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.97-.19-.3A8.17 8.17 0 0 1 3.86 12c0-4.52 3.68-8.2 8.21-8.2 2.2 0 4.26.85 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.17-8.27 8.17z"/></svg>
+    </a>
+    <a class="cicon" href="mailto:chadielshref808@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+    </a>
+    <a class="cicon" href="https://www.linkedin.com/in/chadi-elshref-0b292732b" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+    </a>
+  </div>
+
+  <div class="hand-row reveal sign-off" style="margin-top:1.8rem">
+    <span class="hand">thank you for reading this far
+      <svg viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true">
+        <path class="underline-path" style="animation-delay:.3s" d="M4,10 C80,18 200,1 316,12" pathLength="240"/>
+      </svg>
+    </span>
+  </div>
+</section>
+
+<script>
+(function(){
+  var glow = document.getElementById('cursorGlow');
+  if(glow && window.matchMedia('(hover:hover)').matches){
+    var mx = 0, my = 0, ticking = false;
+    window.addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY;
+      glow.classList.add('active');
+      if(!ticking){
+        ticking = true;
+        requestAnimationFrame(function(){
+          glow.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+          ticking = false;
+        });
+      }
+    });
+    document.addEventListener('mouseleave', function(){ glow.classList.remove('active'); });
+  }
+})();
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.18, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // draw the timeline connector through each dot's center
+  function layoutTimeline(){
+    var wrap = document.getElementById('tlWrap');
+    var svg = document.getElementById('tlSvg');
+    var bg = document.getElementById('tlPathBg');
+    var draw = document.getElementById('tlPathDraw');
+    if(!wrap || !svg) return;
+    var dots = wrap.querySelectorAll('.tl-dot');
+    var wrapRect = wrap.getBoundingClientRect();
+    var h = wrapRect.height;
+    svg.setAttribute('viewBox', '0 0 3 ' + Math.max(h,1));
+    svg.setAttribute('height', h);
+    var cys = [];
+    dots.forEach(function(d){
+      var r = d.getBoundingClientRect();
+      cys.push((r.top - wrapRect.top) + r.height/2);
+    });
+    if(cys.length < 2){ return; }
+    var d0 = 'M1.5,' + cys[0];
+    for(var i=1;i<cys.length;i++){ d0 += ' L1.5,' + cys[i]; }
+    bg.setAttribute('d', d0);
+    draw.setAttribute('d', d0);
+    var len = bg.getTotalLength();
+    draw.style.strokeDasharray = len;
+    draw.style.strokeDashoffset = len;
+  }
+  layoutTimeline();
+  window.addEventListener('resize', layoutTimeline);
+
+  var tlWrap = document.getElementById('tlWrap');
+  var items = document.querySelectorAll('.tl-item');
+  if(tlWrap && 'IntersectionObserver' in window){
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var draw = document.getElementById('tlPathDraw');
+          if(draw){ draw.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)'; draw.style.strokeDashoffset = 0; }
+          items.forEach(function(it,i){
+            setTimeout(function(){ it.classList.add('in'); }, 220 + i*260);
+          });
+          tio.unobserve(tlWrap);
+        }
+      });
+    }, {threshold:.12});
+    tio.observe(tlWrap);
+  }
+})();
+
+(function(){
+  // strategy section: pick-a-campaign accordion, one brief open at a time
+  var picks = document.querySelectorAll('.cs-pick');
+  if(!picks.length) return;
+  picks.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-case');
+      var scope = btn.closest('section') || document;
+      var groupPicks = scope.querySelectorAll('.cs-pick');
+      var groupPanels = scope.querySelectorAll('.cs-panel');
+      var wasOpen = btn.classList.contains('active');
+      groupPicks.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-expanded','false'); });
+      groupPanels.forEach(function(p){ p.classList.remove('open'); });
+      if(!wasOpen){
+        btn.classList.add('active'); btn.setAttribute('aria-expanded','true');
+        var panel = scope.querySelector('.cs-panel[data-panel="'+key+'"]');
+        if(panel){
+          panel.classList.add('open');
+          setTimeout(function(){
+            panel.scrollIntoView({behavior:'smooth', block:'start'});
+          }, 220);
+        }
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+/* ===================================================================
+   PROJECT DATA — edit this array to add/change a project or service.
+   Each project renders a deck card + its full "file" modal.
+   =================================================================== */
+var PROJECTS = [
+{
+  slug:'parkonic', num:'01', title:'Parkonic', role:'Social Media Specialist &middot; 7 months, Present',
+  idea:'Before me, Parkonic had a product. It didn&rsquo;t have a story.<br><br>' +
+       '<b>What it was based on:</b> Parkonic&rsquo;s system already had an AI-driven recognition feature: it just wasn&rsquo;t being used as a brand idea. I picked that up and turned it into the narrative: a company that already knows AI is where parking is headed isn&rsquo;t just selling systems, it&rsquo;s visionary.<br><br>' +
+       '<b>The shift:</b> from &ldquo;we sell systems&rdquo; to &ldquo;we sell solutions&rdquo;, to fewer delays, to a sense of privilege and high social status, to full control over the fine details, to transparency and smooth control, to more revenue, less downtime, and operational problems removed from the parking space entirely.',
+  quote:'&ldquo;visionary, not just functional&rdquo;',
+  steps:[['Research','Competitor and market research at a business level: positioning, offerings, how competitors actually communicate.'],
+         ['Strategy','Mini strategies and campaign plans built from that research, each with a clear objective and audience.'],
+         ['Content System','Calendars across statics, carousels and reels, plus a structured LinkedIn system exploring one topic from several angles.'],
+         ['Production','Copywriting, captions, tone of voice, video scripts and storyboards for a full B2B direct-sales campaign.']],
+  links:[['Content calendars', DR('1yC_ob29s_38Pr8C4vGNsbv99Z_9pG4Iz')],
+         ['B2B campaign & scripts', DR('1fmGltWSsbl9QKpB6JuqCcVtjJKflkkgr')],
+         ['Storyboards', DR('1GavJVs2e3qnIJJu8Pri_yKfpyYk3ZF80')],
+         ['Plans & strategies', DR('1vkT3IgTC6MrMQsYvG1EU95CEq5gd0OMI')],
+         ['Competitor & market analysis', DR('1CMNKTfjt0TW5SoU0Q_7M6xVIFKhFDxnz')],
+         ['LinkedIn content system', DR('1wqGc_s7G-P0OCUEgnbSMKgK9_68CcM1O')],
+         ['Blog articles on parking infrastructure', DR('1CcOuc2k5x0NYobD5HM6KY0Wg154kpJD4dwR2QjXouTQ',1)],
+         ['Monthly content calendar (Dec)', DR('1GakLeng9r9FjuFAo4QmoLJzYp4FX_2D4zBSxitmRRAQ',1)]],
+  visuals:[['assets/img/parkonic-1.png','Revenue missed, let&rsquo;s change that, reframing downtime as the real cost of old-school parking.'],
+           ['assets/img/parkonic-2.png','Park Smarter, Earn More, Worry Less, the brand promise made measurable, post by post.'],
+           ['assets/img/parkonic-3.png','Built to move your business forward, partnership-first language for a B2B audience.'],
+           ['assets/img/parkonic-4.jpg','It Only Takes 1 Second To Be In, the ANPR promise reduced to a single line.'],
+           ['assets/img/parkonic-5.jpg','Keep swiping, It&rsquo;ll be worth it, the carousel&rsquo;s opening hook.'],
+           ['assets/img/parkonic-6.jpg','Getting clearer, keep going, the middle beat of the same carousel.'],
+           ['assets/img/parkonic-7.jpg','Now you see it, meet Parkonic, the carousel&rsquo;s reveal.'],
+           ['assets/img/parkonic-8.jpg','Wait&hellip; you&rsquo;re still here, ready to move smarter? the closing CTA card.'],
+           ['assets/img/parkonic-9.jpg','Multiple payment options, one seamless journey, cashless, digital, contactless and card payments in one post.']],
+  reels:[{v:'assets/vid/parkonic-1.mp4', p:'assets/vid/parkonic-1-poster.jpg', cap:'The Smart Parking Dashboard, dramatized, plate recognition and live availability as the hero.'},
+         {v:'assets/vid/parkonic-2.mp4', p:'assets/vid/parkonic-2-poster.jpg', cap:'&ldquo;Intelligent Recognition &rarr; Smarter Operational Decisions&rdquo;, scripted beat by beat.'}],
+  extraLinks:[['Instagram, @parkonic.eg','https://www.instagram.com/parkonic.eg'],['LinkedIn, Parkonic Egypt','https://www.linkedin.com/company/parkonic-egypt/home/']]
+},
+{
+  slug:'gro', num:'02', title:'GRO Developments', role:'Content Creator, via MAD Solutions',
+  idea:'Real estate sells trust. We gave it proof.<br><br>GRO needed to counter the industry&rsquo;s biggest doubt: developers who sell renderings and miss handover dates. The idea was to center the campaign on what&rsquo;s already built and already delivered, not on promises: finished towers, immediate delivery, numbers instead of adjectives.',
+  stats:[['3M+','Views across the 3-video campaign']],
+  links:[['Storyboards & campaign files', DR('1xN8_42sDTvC58UuMgJSdEjPZST6hdss7')]],
+  visuals:[['assets/img/gro-1.png','Already built.'],['assets/img/gro-2.png','Immediate delivery.']],
+  reels:[{v:'assets/vid/gro-1.mp4', p:'assets/vid/gro-1-poster.jpg', land:true, cap:'Two voices, one message: what&rsquo;s promised is what&rsquo;s already standing.'}],
+  extraLinks:[['instagram.com/reel/DVhRCCFDUwF','https://www.instagram.com/reel/DVhRCCFDUwF/'],['instagram.com/reel/DWMUIjwDTnr','https://www.instagram.com/reel/DWMUIjwDTnr/']]
+},
+{
+  slug:'sidehassel', num:'03', title:'Side Hassel', role:'Account Manager (Freelance)',
+  idea:'Side Hassel = hustle, built by marketers who ran their own side projects in their off-hours, tired of agencies that sell the same fixed package to every client. As Account Manager I turn client needs into clear briefs and keep work moving, from request to delivery.<br><br>Material on this card is Side Hassel&rsquo;s own, shared here with the team&rsquo;s permission.',
+  quote:'We won&rsquo;t sell you a package. We&rsquo;ll understand your business first, then tell you what you actually need.',
+  steps:[['01 Understand','Dig into the business, goals and real challenges.'],
+         ['02 Strategize','One clear strategy, with goals and KPIs agreed upfront.'],
+         ['03 Execute','Deliver step by step, with close follow-up.'],
+         ['04 Measure','Track against the agreed KPIs, and refine.']],
+  custom:'<div class="fsec"><p class="flabel">On the website, homepage lines I wrote</p>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:.8rem">'+
+    ['HERE TO CHANGE HOW IT\'S DONE.','MAKE EVERY MOVE COUNT.','SIDE GIG, BIG MOVES.','WE DIDN\'T EXIST TO FIT THE FORMULA.','WE COME WITH MORE THAN JUST IDEAS.']
+      .map(function(t){return '<span style="font-family:\'Caveat\',cursive;color:var(--gold);font-size:1.3rem">'+t+'</span>'}).join('')+
+    '</div></div>'+
+    '<div class="fsec"><p class="flabel">Content direction: two series I concepted</p>'+
+    '<div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">'+
+      '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .4rem">&ldquo;Origin Story&rdquo;</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.6">12 episodes on the agency&rsquo;s own story: why it exists, why it doesn&rsquo;t sell packages, the projects it turns down and why, the first 14 days before any post, and the path from brief to KPIs.</p></div>'+
+      '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .4rem">&ldquo;&#1575;&#1604;&#1581;&#1603;&#1575;&#1610;&#1577; &#1608;&#1605;&#1575; &#1601;&#1610;&#1607;&#1575;&rdquo;</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.6">Short-form TikTok/Instagram storytelling on marketing: the Indomie rumor, Red Bull&rsquo;s early stunt, and teardowns of Nike, Adidas and Pepsi ads. A promo plus 3 launch episodes.</p></div>'+
+    '</div></div>'
+},
+{
+  slug:'eroe', num:'04', title:'EROE', role:'Freelance Creative &amp; Brand Consultant',
+  idea:'A local sportswear label, given a reason to follow it.<br><br>EROE made good gear but looked like every other local activewear page: product shots, no point of view. The idea was to build an actual identity: a tone of voice built around quiet discipline rather than hype, consistent enough that a follower could recognize a post before reading the caption.<br><br><b>A Creative-Director moment:</b> beyond the posts, I set the shoot direction itself: locations, movement and framing, so the gym and street content matched the tone on paper, not just the copy.',
+  stats:[['9&times;','Follower growth, 1 month'],['500K+','Organic views'],['5&ndash;8%','Est. sales growth']],
+  steps:[['Positioning','Built the brand positioning, identity and tone of voice from the ground up.'],
+         ['Strategy','Planned the social content strategy and calendar around that positioning.'],
+         ['Direction','Directed the shoots, picking locations, movement and framing for gym and lifestyle content.'],
+         ['Production','Wrote captions, scripts and the sportswear-sponsorship campaign copy.']],
+  links:[['Strategy, calendars & scripts', DR('1M20kqvKUTi_NCHbc_lKi95EBpthz_RKt',1)],
+         ['Brand identity & tone-of-voice doc', DR('1kyBm913Ff0nTM6ToXY7bLdNU_zU-z0VU1u1NXpdVc7c',1)],
+         ['Content calendar (Feb)', DR('1Gva8clVZlKUMwqP5HYPxEWq1YcD4R6hKdm1A75DgFy8',1)]],
+  visuals:[['assets/img/eroe-2.jpg','New Collection, the full-black product line, shot to feel premium, not loud.'],
+           ['assets/img/eroe-3.jpg','One Fit, One Mood, a flatlay system built to run across the whole page.'],
+           ['assets/img/eroe-4.jpg','Ur Fav Pants Is Back Again, restock copy that still sounds like the brand.'],
+           ['assets/img/eroe-5.jpg','Athlete sponsorship design, handball, built for the brand&rsquo;s sports roster.']],
+  reels:[{v:'assets/vid/eroe-1.mp4', p:'assets/vid/eroe-1-poster.jpg', land:true, cap:'Quiet, controlled movement, discipline over hype, on camera.'},
+         {v:'assets/vid/eroe-2.mp4', p:'assets/vid/eroe-2-poster.jpg', land:true, cap:'Brand tone carried through a single, unhurried gesture.'},
+         {v:'assets/vid/eroe-5.mp4', p:'assets/vid/eroe-5-poster.jpg', cap:'Gym reel, sketched before the shoot day.'},
+         {v:'assets/vid/eroe-4.mp4', p:'assets/vid/eroe-4-poster.jpg', land:true, cap:'A longer piece-to-camera, brand voice carried by a real athlete, not a voiceover.'},
+         {v:'assets/vid/eroe-3.mp4', p:'assets/vid/eroe-3-poster.jpg', cap:'A tighter edit for the feed.'},
+         {v:'assets/vid/eroe-6.mp4', p:'assets/vid/eroe-6-poster.jpg', cap:'Behind-the-scenes texture from the same shoot day.'},
+         {v:'assets/vid/eroe-7.mp4', p:'assets/vid/eroe-7-poster.jpg', cap:'B-roll built for cutaways across the campaign.'}],
+  extraLinks:[['Instagram, @eroe.egy','https://www.instagram.com/eroe.egy']]
+},
+{
+  slug:'melouk', num:'05', title:'Melouk', role:'Freelance Brand Consultant',
+  idea:'A smaller brand, the same discipline. Positioning and content direction built the same way as EROE: understand the audience first, then build a voice consistent enough to recognize.',
+  links:[['Strategy file', DR('1f6cKRmZwvX3LrW232TjHwaMq69ucB1ut',1)]]
+},
+{
+  slug:'persona', num:'06', title:'Persona', role:'Freelance Brand Consultant &middot; Current',
+  idea:'My own Egyptian clothing brand, built from the ground up: concept, identity, tone, structure, visuals and campaigns. The foundation was simple: everyone is constantly shaping their character and personal style, and fashion should reflect that identity, not just follow a trend. Shown here mid-rebrand, as work in progress.',
+  custom:'<div class="fgrid" style="grid-template-columns:1fr 1fr;gap:2rem">'+
+   '<div class="fsec" style="margin-bottom:0"><p class="flabel">Brand foundation</p>'+
+   '<div class="fquote">&ldquo;Crafted to be yours&rdquo;</div><p style="font-style:italic;font-size:.85rem">Elegance in every thread. The logo carries a sun mark: hope, growth, daily renewal. Dark, emotionally-charged photoshoot and captions, e.g. &ldquo;Falling Apart Piece by Piece.&rdquo;</p>'+
+   '<p>Three tiers from the start: Limited Edition (seasonal, mood-based drops), Standard (always-on, broader reach, commercial without losing identity) and Elite (one-of-one pieces, their own packaging).</p></div>'+
+   '<div class="fsec" style="margin-bottom:0"><p class="flabel">Where we&rsquo;re taking it</p><p>New market research maps six audience segments: Concept-Driven Fashion Seekers, Aspirational Style Shoppers, Streetwear &amp; Drop-Culture Buyers, Elevated Essentials Buyers, Identity Explorers, Practical Confidence Buyers, each with its own buyer persona.</p>'+
+   '<p style="font-style:italic;color:var(--gold)">A collaborative rework, still in motion, grounding the old brand&rsquo;s emotional intensity in research instead of mood alone. The research frames the opening as the white space between &ldquo;too basic&rdquo; and &ldquo;too conceptual&rdquo;: premium, wearable, and culturally intelligent.</p></div></div>'+
+   '<div class="fsec"><p class="flabel">Collections, in their own voice</p>'+
+   '<div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">'+
+   '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .4rem">The Maze</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.6">First collection. Depression, inner confusion, healing &mdash; &ldquo;inspired by the fear of being average.&rdquo; Pieces named &ldquo;Into the Void,&rdquo; &ldquo;Distortion,&rdquo; &ldquo;It takes a lot of violence to become this soft.&rdquo;</p></div>'+
+   '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .4rem">Al Capone</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.6">Upcoming, under &ldquo;Starboy Persona.&rdquo; A mafia-cinema aesthetic reimagined sharp, elegant, modern. Concept, mood and campaign direction built; not yet in production.</p></div>'+
+   '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .4rem">Future Nostalgia</h4><p style="font-size:.88rem;color:var(--muted);line-height:1.6">Upcoming. Retro emotion meets futuristic minimalism &mdash; pieces framed as &ldquo;antiques for the next generation.&rdquo; &ldquo;We are da City.&rdquo;</p></div>'+
+   '</div></div>'+
+   '<div class="fsec"><p class="flabel">My role</p><p>Brand naming and story, core concept and structure, both slogans, the visual identity (logo variations, colors, typography), the three-tier packaging system, collection concepts, campaign and photoshoot direction, cover art and digital design, direction for what comes next on social.</p></div>',
+  reels:[
+    {v:'assets/vid/persona-1.mp4', p:'assets/vid/persona-1-poster.jpg', cap:'The Maze, worn: &ldquo;It took a lot of violence to become this soft,&rdquo; &ldquo;why are u scared,&rdquo; &ldquo;Falling Apart Piece by Piece.&rdquo;'},
+    {v:'assets/vid/persona-2.mp4', p:'assets/vid/persona-2-poster.jpg', cap:'Behind the scenes from the same shoot day: the team, the setup, the between-takes energy.'}
+  ]
+},
+{
+  slug:'saleel', num:'07', title:'Saleel (&#1587;&#1604;&#1610;&#1604;)', role:'Freelance Brand Consultant &middot; Current',
+  idea:'A new accessories brand. &ldquo;Saleel&rdquo; means descendant of a noble or royal lineage &mdash; chosen because it carries the brand&rsquo;s core value of Eternity, and because it starts with the letter that opens three generations of the founder&rsquo;s own family names. Unisex rings, chains, bracelets and earrings in silver and stainless steel, rooted in ancient Egyptian culture rather than borrowing from it. Priced EGP 500&ndash;800, pre-launch, built organically before any paid media.',
+  custom:'<div class="fsec"><p class="flabel">Three value pillars</p>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:.5rem;font-family:\'Caveat\',cursive;color:var(--gold);font-size:1.25rem">'+
+    '<span>Eternity</span><span>Soul</span><span>Authenticity</span></div>'+
+    '<p style="font-size:.88rem;color:var(--muted);margin-top:.5rem">Pieces meant to be inherited, each one carrying meaning, standing for a genuine presence rather than imitation.</p></div>'+
+    '<div class="fsec"><p class="flabel">Three personas</p><div class="fpersonas">'+
+    '<div class="fpersona"><div class="pn">Marwan</div><div class="pt">The Expressive</div></div>'+
+    '<div class="fpersona"><div class="pn">Farida</div><div class="pt">The Edge Seeker</div></div>'+
+    '<div class="fpersona"><div class="pn">Karim</div><div class="pt">The Legacy Guardian</div></div>'+
+    '</div></div>'+
+    '<div class="fquote">&ldquo;&#1575;&#1604;&#1606;&#1575;&#1587; &#1605;&#1593;&#1575;&#1583;&#1606;&#1548;&rdquo; &mdash; People Are Metals</div>'+
+    '<p style="font-style:italic;font-size:.85rem">A proverb read two ways at once, literal and metaphorical. Brand personality in three words: Bold, Elegant, Sovereign.</p>'+
+    '<div class="fsec"><p class="flabel">My role</p><p>Naming rationale, positioning and the three buyer personas above, the groundwork before any visual identity gets built.</p></div>'
+},
+{
+  slug:'scriptwriter', num:'08', title:'Script Writer, YouTube', role:'Freelance Script Writer &middot; Current',
+  idea:'Freelance narration scripts for a YouTube channel built around real strange events and true crime: full-length episode scripts researched and written start to finish, built to hold attention across a long-form narrated video rather than a short hook-and-cut reel.',
+  custom:'<div class="fsec"><p class="flabel">Episodes written</p><div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'+
+    '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .3rem;font-size:1rem">The Flannan Isles Lighthouse</h4><p style="font-size:.85rem;color:var(--muted)">The 1900 disappearance of three lighthouse keepers off Scotland, one of the best-known unsolved mysteries of its kind.</p></div>'+
+    '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .3rem;font-size:1rem">Hinterkaifeck</h4><p style="font-size:.85rem;color:var(--muted)">The unsolved 1922 Bavarian farmhouse murders, still one of Germany&rsquo;s most infamous cold cases.</p></div>'+
+    '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .3rem;font-size:1rem">Anneliese Michel</h4><p style="font-size:.85rem;color:var(--muted)">The real case that inspired &ldquo;The Exorcism of Emily Rose,&rdquo; told from the medical and religious accounts around it.</p></div>'+
+    '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .3rem;font-size:1rem">Estefania</h4><p style="font-size:.85rem;color:var(--muted)">A 1998 Madrid school haunting, following a Ouija session gone wrong.</p></div>'+
+    '<div><h4 style="font-family:\'Playfair Display\',serif;margin:0 0 .3rem;font-size:1rem">Lab 1</h4><p style="font-size:.85rem;color:var(--muted)">A Cold War-era clandestine human-experimentation program, told through the people who lived it.</p></div>'+
+    '</div></div>'+
+    '<div class="fsec"><p class="flabel">My role</p><p>Research, scripting and pacing for each full episode: building a true account into a narrated structure that holds attention for the length of a long-form video, not just its opening seconds.</p></div>'+
+    '<p style="font-style:italic;color:var(--gold);font-size:.85rem">Also freelance Script Writer / episode producer for a TV program &mdash; that material is still coming and isn&rsquo;t shown here yet.</p>'
+}
+];
+
+var SERVICES = [
+  ['Social Media','Strategy, platform content, campaign planning, content direction.'],
+  ['Content Creation','Concepts, copywriting, captions, tone of voice, scriptwriting, storytelling. Also freelance Script Writer work: true-crime YouTube scripts and TV episodes, more coming soon.'],
+  ['Content Strategy','Pillars, planning, calendars, LinkedIn B2B content systems.'],
+  ['Creative Direction','Creative concepts, visual direction, storyboarding, shoot direction.'],
+  ['Marketing','Market research, competitor analysis, audience insights, campaign development.'],
+  ['Account Management','Client communication, briefing, project coordination, timelines and approvals.']
+];
+
+function DR(id, f){ return 'https://drive.google.com/' + (f?'file/d/':'drive/folders/') + id + (f?'/view':'') + '?usp=drive_link'; }
+
+/* ---------- render deck ---------- */
+(function(){
+  var stage = document.getElementById('deckStage');
+  var n = PROJECTS.length;
+  var ringRadius = stage.clientWidth < 640 ? 108 : 150;
+  PROJECTS.forEach(function(proj, i){
+    var angleDeg = (360 / n) * i;
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.transform = 'rotate(' + angleDeg + 'deg) translateY(-' + ringRadius + 'px)';
+    card.innerHTML =
+      '<div class="inner">'+
+        '<div class="face face-back"><span class="mono">C&middot;E</span></div>'+
+        '<div class="face face-front">'+
+          '<div class="num">'+proj.num+'</div>'+
+          '<div class="nm">'+proj.title+'</div>'+
+          '<div class="rl">'+proj.role+'</div>'+
+          '<button class="open" type="button" data-open="'+proj.slug+'">Open File</button>'+
+        '</div>'+
+      '</div>';
+    card.addEventListener('click', function(e){
+      if(e.target && e.target.dataset && e.target.dataset.open){ return; } // handled below
+      var already = card.classList.contains('flipped');
+      stage.querySelectorAll('.card').forEach(function(c){ c.classList.remove('flipped'); });
+      stage.classList.remove('open');
+      if(!already){ card.classList.add('flipped'); stage.classList.add('open'); }
+    });
+    stage.appendChild(card);
+  });
+  stage.addEventListener('click', function(e){
+    if(e.target === stage){
+      stage.querySelectorAll('.card').forEach(function(c){ c.classList.remove('flipped'); });
+      stage.classList.remove('open');
+    }
+  });
+  document.body.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-open]');
+    if(btn){ openFile(btn.dataset.open); }
+  });
+})();
+
+/* ---------- services: segmented dial, one lit arc per service ---------- */
+(function(){
+  var ring = document.getElementById('orbitRing');
+  var headline = document.getElementById('orbitHeadline');
+  var sub = document.getElementById('orbitSub');
+  var finale = document.getElementById('orbitFinale');
+  if(!ring || !headline || !sub) return;
+
+  var n = SERVICES.length;
+  var total = 600, gap = 24, segLen = (total / n) - gap;
+  var segs = [];
+  for(var k = 0; k < n; k++){
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('class', 'ring-seg');
+    c.setAttribute('cx', 110); c.setAttribute('cy', 110); c.setAttribute('r', 98);
+    c.setAttribute('pathLength', total);
+    c.style.strokeDasharray = segLen + ' ' + (total - segLen);
+    c.style.strokeDashoffset = -(k * (total / n));
+    ring.appendChild(c);
+    segs.push(c);
+  }
+
+  var i = 0;
+  function lightSeg(idx){ segs.forEach(function(s){ s.classList.remove('lit'); }); segs[idx].classList.add('lit'); }
+  function showService(idx){
+    lightSeg(idx);
+    headline.classList.remove('show'); sub.classList.remove('show');
+    setTimeout(function(){
+      headline.textContent = SERVICES[idx][0];
+      sub.innerHTML = SERVICES[idx][1];
+      headline.classList.add('show'); sub.classList.add('show');
+    }, 300);
+  }
+  function runFinale(){
+    segs.forEach(function(s){ s.classList.remove('lit'); });
+    headline.classList.remove('show'); sub.classList.remove('show');
+    setTimeout(function(){ finale.classList.add('show'); }, 350);
+    setTimeout(function(){
+      finale.classList.remove('show');
+      setTimeout(step, 450);
+    }, 2500);
+  }
+  function step(){
+    showService(i);
+    setTimeout(function(){
+      i++;
+      if(i >= n){ i = 0; runFinale(); } else { step(); }
+    }, 2700);
+  }
+  step();
+})();
+
+/* ---------- file modal ---------- */
+var modalRoot = document.createElement('div');
+document.body.appendChild(modalRoot);
+
+function openFile(slug){
+  var proj = PROJECTS.filter(function(p){ return p.slug === slug; })[0];
+  if(!proj) return;
+  var html = '<div class="file-modal" id="modal-'+slug+'">'+
+    '<button class="file-close" type="button" aria-label="Close">&times;</button>'+
+    '<div class="file-inner">'+
+      '<p class="file-kicker">Case Study '+proj.num+'</p>'+
+      '<h3 class="file-title">'+proj.title+'</h3>'+
+      '<p class="file-role">'+proj.role+'</p>';
+
+  if(proj.idea){
+    html += '<div class="fsec"><p class="flabel">The Idea</p><p>'+proj.idea+'</p>';
+    if(proj.quote){ html += '<div class="fquote">'+proj.quote+'</div>'; }
+    if(proj.stats){
+      html += '<div class="fstats">' + proj.stats.map(function(s){ return '<div class="s"><div class="n">'+s[0]+'</div><div class="l">'+s[1]+'</div></div>'; }).join('') + '</div>';
+    }
+    html += '</div>';
+  }
+
+  if(proj.steps){
+    html += '<div class="fsec"><p class="flabel">What I Did</p><div class="fsteps">' +
+      proj.steps.map(function(s){ return '<div class="fstep"><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>'; }).join('') + '</div></div>';
+  }
+
+  if(proj.links){
+    html += '<div class="fsec"><p class="flabel">For a Deeper Look</p><div class="flinks">' +
+      proj.links.map(function(l){ return '<div class="flink-row"><span>'+l[0]+'</span><a href="'+l[1]+'" target="_blank" rel="noopener">Open ↗</a></div>'; }).join('') + '</div></div>';
+  }
+
+  if(proj.custom){ html += proj.custom; }
+
+  if(proj.visuals){
+    html += '<div class="fsec"><p class="flabel">The Work</p><div class="fgrid">' +
+      proj.visuals.map(function(v){ return '<div class="fitem"><img src="'+v[0]+'" loading="lazy" alt=""><p class="fcap">'+v[1]+'</p></div>'; }).join('') + '</div></div>';
+  }
+
+  if(proj.reels){
+    html += '<div class="fsec"><p class="flabel">Reels</p><div class="fgrid">' +
+      proj.reels.map(function(r){
+        return '<div class="fitem '+(r.land?'wide':'tall')+'"><video src="'+r.v+'" poster="'+r.p+'" controls playsinline preload="none"></video><p class="fcap">'+r.cap+'</p></div>';
+      }).join('') + '</div></div>';
+  }
+
+  if(proj.extraLinks){
+    html += '<div class="fsec"><p class="flabel">Follow &amp; Watch</p><div class="flinks">' +
+      proj.extraLinks.map(function(l){ return '<div class="flink-row"><span>'+l[0]+'</span><a href="'+l[1]+'" target="_blank" rel="noopener">Open ↗</a></div>'; }).join('') + '</div></div>';
+  }
+
+  html += '</div></div>';
+  modalRoot.innerHTML = html;
+  var modal = document.getElementById('modal-'+slug);
+  requestAnimationFrame(function(){ modal.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+
+  function close(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function(){ modalRoot.innerHTML = ''; }, 400);
+  }
+  modal.querySelector('.file-close').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if(e.target === modal){ close(); } });
+}
+</script>
+
+</body></html>
