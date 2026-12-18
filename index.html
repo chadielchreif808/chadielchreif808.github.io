@@ -447,15 +447,6 @@ h2 em{ font-style:italic; color:var(--gold); }
 }
 .cicon:hover{ border-color:var(--gold); transform:translateY(-3px); background:rgba(201,162,75,.06); }
 .cicon svg{ width:19px; height:19px; fill:currentColor; }
-
-.copy-toast{
-  position:fixed; left:50%; bottom:2.4rem; transform:translateX(-50%) translateY(12px);
-  background:var(--panel); border:1px solid var(--gold); color:var(--fg);
-  padding:.7rem 1.2rem; border-radius:999px; font-size:.82rem; letter-spacing:.01em;
-  opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:999;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
-}
-.copy-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -562,19 +553,61 @@ h2 em{ font-style:italic; color:var(--gold); }
     <div class="tl-item reveal">
       <div class="tl-dot"></div>
       <div class="tl-card">
-        <span class="tl-role">Freelance Creative &amp; Brand Consultant</span>
+        <span class="tl-role">Freelance Brand Consultant</span>
+        <span class="tl-dur">Current</span>
       </div>
-      <span class="tl-org">Fashion, sportswear &amp; lifestyle brands</span>
-      <p class="tl-desc">EROE, Melouk, Persona, Saleel: brand positioning, identity, tone of voice and social strategy, start to finish.</p>
+      <span class="tl-org">Saleel &middot; Accessories brand</span>
+      <p class="tl-desc">Naming, positioning and audience personas for a new unisex accessories brand, built pre-launch and organically.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Founder</span>
+        <span class="tl-dur">Ongoing</span>
+      </div>
+      <span class="tl-org">Persona &middot; Own clothing brand</span>
+      <p class="tl-desc">Built from the ground up: concept, identity, tone, structure, visuals and campaigns for my own Egyptian clothing brand.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Freelance Creative &amp; Brand Consultant</span>
+        <span class="tl-dur">2026</span>
+      </div>
+      <span class="tl-org">EROE &middot; Sportswear brand</span>
+      <p class="tl-desc">Brand positioning, identity, tone of voice and social strategy, start to finish, including shoot direction.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Freelance Brand Consultant</span>
+        <span class="tl-dur">2026</span>
+      </div>
+      <span class="tl-org">Melouk &middot; Heritage fashion brand</span>
+      <p class="tl-desc">Content-led repositioning and brand direction; a planning case study, not executed.</p>
     </div>
 
     <div class="tl-item reveal">
       <div class="tl-dot"></div>
       <div class="tl-card">
         <span class="tl-role">Content Creator</span>
+        <span class="tl-dur">1 month &middot; 2025</span>
       </div>
       <span class="tl-org">MAD Solutions &middot; Marketing &amp; Creative Solutions</span>
       <p class="tl-desc">Content behind the GRO Developments campaign, the three-video real-estate push that went on to generate 3M+ views across social media.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <span class="tl-role">Content Creator <span style="font-weight:400;font-style:italic;color:var(--muted)">(Freelance / Self-Training)</span></span>
+        <span class="tl-dur">2024</span>
+      </div>
+      <span class="tl-org">Independent</span>
+      <p class="tl-desc">Presenter/host for academy course videos, scriptwriter for another academy's social content, then self-directed strategy training before paid client work.</p>
     </div>
   </div>
 </section>
@@ -663,8 +696,8 @@ h2 em{ font-style:italic; color:var(--gold); }
       <div class="fstats">
         <div class="s"><div class="n">9&times;</div><div class="l">Follower growth in one month</div></div>
         <div class="s"><div class="n">500K+</div><div class="l">Organic views generated</div></div>
-        <div class="s"><div class="n">5&ndash;8%</div><div class="l">Estimated sales growth</div></div>
       </div>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:1.1rem;max-width:62ch">That shift in attention and tone also contributed to a noticeable uptick in sales over the same period.</p>
     </div>
   </div></div></div>
 
@@ -835,15 +868,13 @@ h2 em{ font-style:italic; color:var(--gold); }
     <a class="cicon" href="https://wa.me/201157202632" target="_blank" rel="noopener" aria-label="WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.78-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.48-.5-.67-.51-.17 0-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.72.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12 2C6.49 2 2 6.48 2 12c0 1.76.46 3.49 1.35 5L2 22l5.13-1.34A9.96 9.96 0 0 0 12 22c5.51 0 10-4.48 10-10S17.51 2 12 2zm0 18.17h-.01a8.17 8.17 0 0 1-4.17-1.14l-.3-.18-3.04.8.81-2.97-.19-.3A8.17 8.17 0 0 1 3.86 12c0-4.52 3.68-8.2 8.21-8.2 2.2 0 4.26.85 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.52-3.68 8.17-8.27 8.17z"/></svg>
     </a>
-    <a class="cicon" id="emailLink" href="mailto:chadielshref808@gmail.com" aria-label="Email" data-email="chadielshref808@gmail.com">
+    <a class="cicon" href="mailto:chadielshref808@gmail.com" aria-label="Email">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
     </a>
     <a class="cicon" href="https://www.linkedin.com/in/chadi-elshref-0b292732b" target="_blank" rel="noopener" aria-label="LinkedIn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
     </a>
   </div>
-
-  <div class="copy-toast" id="copyToast">Email copied: chadielshref808@gmail.com</div>
 
   <div class="hand-row reveal sign-off" style="margin-top:1.8rem">
     <span class="hand">thank you for reading this far
@@ -1006,7 +1037,7 @@ var PROJECTS = [
 },
 {
   slug:'sidehassel', num:'03', title:'Side Hassel', role:'Account Manager (Freelance)',
-  idea:'Side Hassel = hustle, built by marketers who ran their own side projects in their off-hours, tired of agencies that sell the same fixed package to every client. As Account Manager I turn client needs into clear briefs and keep work moving, from request to delivery.<br><br>Material on this card is Side Hassel&rsquo;s own, shared here with the team&rsquo;s permission.',
+  idea:'Side Hassel = hustle, built by marketers who ran their own side projects in their off-hours, tired of agencies that sell the same fixed package to every client. As Account Manager I turn client needs into clear briefs and keep work moving, from request to delivery.<br><br>Before this, client requests came in informally with no consistent way to route, brief or track them. I built that into a structured intake-to-delivery process, so a request now moves from a clear brief through agreed KPIs to delivery and follow-up, instead of getting handled ad hoc. No sales or growth numbers to report yet, this is process work, not a campaign.<br><br>Material on this card is Side Hassel&rsquo;s own, shared here with the team&rsquo;s permission.',
   quote:'We won&rsquo;t sell you a package. We&rsquo;ll understand your business first, then tell you what you actually need.',
   steps:[['01 Understand','Dig into the business, goals and real challenges.'],
          ['02 Strategize','One clear strategy, with goals and KPIs agreed upfront.'],
@@ -1025,8 +1056,8 @@ var PROJECTS = [
 },
 {
   slug:'eroe', num:'04', title:'EROE', role:'Freelance Creative &amp; Brand Consultant',
-  idea:'A local sportswear label, given a reason to follow it.<br><br>EROE made good gear but looked like every other local activewear page: product shots, no point of view. The idea was to build an actual identity: a tone of voice built around quiet discipline rather than hype, consistent enough that a follower could recognize a post before reading the caption.<br><br><b>A Creative-Director moment:</b> beyond the posts, I set the shoot direction itself: locations, movement and framing, so the gym and street content matched the tone on paper, not just the copy.',
-  stats:[['9&times;','Follower growth, 1 month'],['500K+','Organic views'],['5&ndash;8%','Est. sales growth']],
+  idea:'A local sportswear label, given a reason to follow it.<br><br>EROE made good gear but looked like every other local activewear page: product shots, no point of view. The idea was to build an actual identity: a tone of voice built around quiet discipline rather than hype, consistent enough that a follower could recognize a post before reading the caption.<br><br><b>A Creative-Director moment:</b> beyond the posts, I set the shoot direction itself: locations, movement and framing, so the gym and street content matched the tone on paper, not just the copy.<br><br>Alongside the follower and view growth, the brand also saw a noticeable uptick in sales over the same period.',
+  stats:[['9&times;','Follower growth, 1 month'],['500K+','Organic views']],
   steps:[['Positioning','Built the brand positioning, identity and tone of voice from the ground up.'],
          ['Strategy','Planned the social content strategy and calendar around that positioning.'],
          ['Direction','Directed the shoots, picking locations, movement and framing for gym and lifestyle content.'],
@@ -1049,7 +1080,10 @@ var PROJECTS = [
 },
 {
   slug:'melouk', num:'05', title:'Melouk', role:'Freelance Brand Consultant',
-  idea:'A smaller brand, the same discipline. Positioning and content direction built the same way as EROE: understand the audience first, then build a voice consistent enough to recognize.',
+  idea:'A smaller brand, the same discipline, kept here as a planning case study rather than a results-based one.<br><br>Melouk is a heritage fashion manufacturer with 60+ years in the business and its own in-house production and repair work, a real story that wasn&rsquo;t showing up anywhere in its content. The brief was the same as EROE: understand the audience first, then build a voice consistent enough to recognize, but led with heritage and craft instead of product shots.<br><br><i style="color:var(--muted)">The engagement ended before execution, so there are no campaign results to show here, only the thinking behind the direction.</i>',
+  steps:[['Audit','Reviewed the existing page and competitor set: all product shots, no story about the manufacturing or repair heritage behind them.'],
+         ['Positioning','Built a heritage-led positioning: lead with 60+ years of craft and in-house repair, not another product-first feed.'],
+         ['Content Direction','Drafted a content system translating that heritage into recognizable, repeatable content, not one-off posts.']],
   links:[['Strategy file', DR('1f6cKRmZwvX3LrW232TjHwaMq69ucB1ut',1)]]
 },
 {
@@ -1076,6 +1110,10 @@ var PROJECTS = [
 {
   slug:'saleel', num:'07', title:'Saleel (&#1587;&#1604;&#1610;&#1604;)', role:'Freelance Brand Consultant &middot; Current',
   idea:'A new accessories brand. &ldquo;Saleel&rdquo; means descendant of a noble or royal lineage &mdash; chosen because it carries the brand&rsquo;s core value of Eternity, and because it starts with the letter that opens three generations of the founder&rsquo;s own family names. Unisex rings, chains, bracelets and earrings in silver and stainless steel, rooted in ancient Egyptian culture rather than borrowing from it. Priced EGP 500&ndash;800, pre-launch, built organically before any paid media.',
+  steps:[['Naming & Foundation','Developed the name, meaning and core value pillars (Eternity, Soul, Authenticity) the brand is built on.'],
+         ['Audience & Personas','Built the three buyer personas (Marwan, Farida, Karim) from research into who actually buys meaning-driven jewelry.'],
+         ['Positioning','Landed the &ldquo;People Are Metals&rdquo; proverb as the brand&rsquo;s central idea, read both literally and metaphorically.'],
+         ['Pre-Launch Content','Planning organic pre-launch content around the personas and pillars, ahead of any paid media.']],
   custom:'<div class="fsec"><p class="flabel">Three value pillars</p>'+
     '<div style="display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:.5rem;font-family:\'Caveat\',cursive;color:var(--gold);font-size:1.25rem">'+
     '<span>Eternity</span><span>Soul</span><span>Authenticity</span></div>'+
@@ -1274,42 +1312,6 @@ function openFile(slug){
   modal.querySelector('.file-close').addEventListener('click', close);
   modal.addEventListener('click', function(e){ if(e.target === modal){ close(); } });
 }
-</script>
-
-<script>
-(function(){
-  var link = document.getElementById('emailLink');
-  var toast = document.getElementById('copyToast');
-  if(!link || !toast) return;
-
-  var toastTimer = null;
-  function showToast(text){
-    toast.textContent = text;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2800);
-  }
-
-  function copyEmail(email){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(email).catch(function(){});
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(ta);
-    }
-  }
-
-  link.addEventListener('click', function(){
-    var email = link.getAttribute('data-email');
-    copyEmail(email);
-    showToast('Email copied: ' + email);
-    // mailto: still fires via the href; if no mail client is set up,
-    // this toast is the visible confirmation that something happened.
-  });
-})();
 </script>
 
 </body></html>
